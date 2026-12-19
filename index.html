@@ -1,81 +1,104 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#070D1B">
-  <meta name="description" content="Para mi bubu. Escucha Bellissimissima, de Alfa, con letra sincronizada en español e italiano.">
-  <title>Bubu bellissimissima ♥</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./script.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070D1B">
+<meta name="description" content="Un regalo de Jose para Daniela.">
+<title>Para mi bubushita ♡</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f0b9cf' d='M12 21 3 12C-3 5 6 0 12 7 18 0 27 5 21 12Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script src="data/songs.js" defer></script>
+<script src="data/timing-overrides.js" defer></script>
+<script src="script.js" defer></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="masthead-inner">
-      <p class="signature">Bubu <span lang="it">bellissimissima</span> <span class="heart" aria-hidden="true">♥</span></p>
+<div class="atmosphere" aria-hidden="true"><div class="stars" id="stars"></div><div class="nebula"></div></div>
+<main id="app">
+ <section id="intro" class="screen centered" aria-labelledby="intro-title">
+  <div class="opening-copy"><p class="eyebrow"><span></span> JOSE &amp; DANIELA <span></span></p><h1 id="intro-title" tabindex="-1"></h1><p id="intro-text" class="lead"></p></div>
+  <button id="heart-button" class="heart-button" aria-label="Toca mi corazón">
+    <span class="heart-halo"></span><span class="pulse-ring"></span><span class="pulse-ring second"></span>
+    <svg class="heart-art" viewBox="0 0 240 240" aria-hidden="true">
+      <defs><radialGradient id="heartColor" cx=".36" cy=".25" r=".8"><stop stop-color="#ff9bae"/><stop offset=".43" stop-color="#e95982"/><stop offset="1" stop-color="#9f234f"/></radialGradient><linearGradient id="heartShine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <path d="M120 214C100 197 24 148 17 89 10 35 69 13 105 49L120 65 135 49C171 13 230 35 223 89 216 148 140 197 120 214Z" fill="url(#heartColor)" stroke="#ffc5ce" stroke-opacity=".55" stroke-width="1.5"/>
+      <path d="M35 78C34 51 63 36 83 45" fill="none" stroke="url(#heartShine)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M43 119H82L96 100 112 143 128 85 145 119H194" stroke="#ffe1e8" stroke-opacity=".8" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <p class="touch-hint" id="intro-hint"></p>
+ </section>
+ <section id="gift" class="screen centered gift-screen" hidden aria-labelledby="gift-title">
+   <div class="opening-copy" id="gift-copy"><h1 id="gift-title" tabindex="-1"></h1><p id="gift-text" class="lead"></p></div>
+   <div class="gift-world" id="gift-world">
+    <div class="gift-rays" aria-hidden="true"></div><div class="gift-shadow" aria-hidden="true"></div>
+    <div class="gift-back" aria-hidden="true"></div>
+    <div class="music-particles" aria-hidden="true"><i>✦</i><i>♪</i><i>✧</i><i>♫</i><i>✦</i><i>♪</i></div>
+    <button id="device-button" class="device" hidden aria-label="Abrir nuestra colección de canciones">
+      <span class="device-speaker"><i></i><i></i><i></i><i></i></span>
+      <span class="device-display"><span class="device-top"><span>♡</span><span>▰▰▰</span></span><span class="device-portrait"><img src="assets/songs/bellissimissima/i_4.webp" alt=""></span><span class="device-title">Bubu &amp; Dudu</span><span class="device-sub">Nuestra música</span><span class="device-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+      <span class="device-dial"><span class="dial-top">MÚSICA</span><span class="dial-left">‹‹</span><span class="dial-right">››</span><span class="dial-center">▶</span><span class="dial-bottom">♡</span></span>
+      <span class="device-engraving">J + D</span>
+    </button>
+    <button class="gift-box" id="box-button" aria-label="Abrir regalo">
+      <span class="box-base"><span class="ribbon-vertical"></span><span class="box-label">Para ti ♡</span></span>
+      <span class="box-side"><span></span></span>
+      <span class="box-lid"><span class="lid-front"></span><span class="lid-top"></span><span class="lid-ribbon"></span></span>
+      <span class="bow"><i class="bow-left"></i><i class="bow-right"></i><i class="bow-center"></i><i class="bow-tail-left"></i><i class="bow-tail-right"></i></span>
+    </button>
+   </div>
+   <p class="touch-hint" id="gift-hint"></p>
+ </section>
+ <section id="collection" class="screen collection" hidden aria-labelledby="collection-title">
+   <header class="topbar"><span class="brand">J <span>♡</span> D</span><button class="quiet" data-action="intro"><span aria-hidden="true">↺</span> Volver a abrir el regalo</button></header>
+   <div class="collection-hero">
+    <div><p class="eyebrow">DE DUDU PARA BUBU</p><h1 id="collection-title" tabindex="-1"></h1><p id="collection-subtitle" class="lead"></p><span class="hero-signature">Con amor, Jose.</span></div>
+    <div class="hero-art"><img src="assets/songs/bellissimissima/i_4.webp" alt="Bubu y Dudu abrazados de noche"><div class="hero-art-overlay"></div></div>
+   </div>
+   <div class="section-heading"><h2>Nuestras canciones</h2><span id="song-count"></span></div>
+   <div id="song-grid" class="song-grid"></div>
+   <footer class="collection-foot">Para mi Danielita, siempre. <span>♡</span></footer>
+ </section>
+ <section id="letter" class="screen letter" hidden aria-labelledby="letter-title">
+   <header class="topbar"><button class="quiet" data-action="collection"><span aria-hidden="true">←</span> Canciones</button><span class="brand">J <span>♡</span> D</span></header>
+   <div class="letter-layout">
+    <figure class="letter-art"><img id="letter-image" alt=""><figcaption id="letter-caption"></figcaption></figure>
+    <article class="letter-paper">
+      <div class="paper-seal" aria-hidden="true">♡</div>
+      <p class="eyebrow">PARA MI BUBU</p><h1 id="letter-title" tabindex="-1"></h1><p id="letter-artist" class="letter-artist"></p>
+      <div class="letter-line"></div><p id="letter-message" class="letter-message"></p>
+      <p class="signed">Con amor, tu Dudu.</p>
+      <button id="listen-button" class="primary"><span aria-hidden="true">▶</span> Ahora escúchala pensando en nosotros.</button>
+      <p id="letter-note" class="muted" hidden></p>
+    </article>
+   </div>
+ </section>
+ <section id="player" class="screen player-screen" hidden aria-labelledby="player-title">
+    <header class="topbar"><button class="quiet" data-action="collection"><span aria-hidden="true">←</span> Canciones</button><span class="brand">J <span>♡</span> D</span><button class="quiet" id="letter-again">♡ Dedicatoria</button></header>
+    <div class="player-layout">
+      <div class="artwork-area">
+        <figure class="player-art"><img id="art-a" class="art-layer visible" alt=""><img id="art-b" class="art-layer" alt=""><figcaption id="scene-caption"></figcaption></figure>
+        <div class="track-head"><div><h1 id="player-title" tabindex="-1"></h1><p id="player-artist"></p></div><div id="scene-steps" class="scene-steps" aria-label="Escenas de la canción"></div></div>
+      </div>
+      <div class="lyrics-area">
+        <div class="lyrics-tools"><span class="eyebrow">ITALIANO / ESPAÑOL</span><button id="lyrics-toggle" class="quiet" aria-expanded="false" aria-controls="full-lyrics">Ver letra completa</button></div>
+        <div id="verse" class="verse"><p id="previous-line" class="adjacent"></p><div class="current-pair"><p id="current-it" class="italian" lang="it"></p><p id="current-es" class="spanish"></p></div><p id="next-line" class="adjacent"></p></div>
+        <div id="full-lyrics" class="full-lyrics" hidden tabindex="0" aria-label="Letra completa"><ol id="lyrics-list"></ol></div>
+        <div class="manual-controls" id="manual-controls" hidden><button id="previous-verse" class="quiet">← Anterior</button><span id="verse-counter"></span><button id="next-verse" class="quiet">Siguiente →</button></div>
+        <p class="muted" id="sync-note" hidden></p>
+      </div>
     </div>
-  </header>
-
-  <main class="main">
-    <section class="stage" id="stage" aria-labelledby="song-title">
-      <div class="hero">
-        <div class="artwork" aria-hidden="true">
-          <div class="moon-scene" id="moon-scene">
-            <span class="orbit orbit-wide"></span>
-            <span class="orbit orbit-narrow"></span>
-            <span class="crescent"></span>
-            <span class="star star-large"></span>
-            <span class="star star-small"></span>
-            <span class="star star-distant"></span>
-          </div>
-          <div class="section-art" id="section-art"></div>
-        </div>
-        <div class="hero-caption">
-          <h1 id="song-title" lang="it">bellissimissima<span class="heart" aria-hidden="true">♥</span></h1>
-          <p class="dedication">Para mi bubu</p>
-        </div>
-      </div>
-      <div class="verse" id="verse">
-        <p class="spanish" id="current-es"></p>
-        <p class="italian" id="current-it" lang="it"></p>
-        <p class="stage-note" id="stage-note">Pulsa reproducir para empezar.</p>
-      </div>
-    </section>
-
-    <section class="full-lyrics" id="full-lyrics" aria-labelledby="full-title" hidden>
-      <h2 id="full-title">Letra completa</h2>
-      <div class="lyrics-scroll" id="lyrics-scroll" tabindex="0" role="region" aria-labelledby="full-title">
-        <ol class="lyrics-list" id="lyrics-list"></ol>
-      </div>
-    </section>
-    <div class="lyrics-action">
-      <button class="lyrics-toggle" id="lyrics-toggle" type="button" aria-controls="full-lyrics" aria-expanded="false">
-        <span class="list-icon" aria-hidden="true"></span>
-        <span id="lyrics-toggle-label">Ver letra completa</span>
-      </button>
-    </div>
-    <noscript><p class="noscript">Activa JavaScript para usar el reproductor y leer la letra sincronizada.</p></noscript>
-  </main>
-
-  <footer class="player">
-    <div class="player-inner">
-      <p class="player-message" id="player-message" role="status" hidden></p>
-      <div class="transport">
-        <button class="play-button" id="play-button" type="button" aria-label="Reproducir" disabled>
-          <span class="play-icon" aria-hidden="true"></span>
-        </button>
-        <div class="timeline">
-          <input class="seek" id="seek" type="range" min="0" max="157.536" value="0" step="any"
-            aria-label="Posición en la canción" aria-valuetext="00:00 de 02:37" disabled>
-          <div class="times" aria-hidden="true">
-            <span id="elapsed">00:00</span>
-            <span id="duration">02:37</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <audio id="audio" src="./assets/bellissimissima.mp3" preload="metadata"></audio>
-  </footer>
+    <div id="finish" class="finish-panel" hidden><p>Una canción, mil maneras de decirte que te amo. ♡</p><button class="primary" id="replay">Volver a escuchar</button><button class="quiet" data-action="collection">Volver a nuestras canciones</button></div>
+    <footer class="transport">
+       <div class="transport-info"><p id="transport-title"></p><span id="transport-artist"></span></div>
+       <button id="play-button" class="play-button" aria-label="Reproducir"><span id="play-icon" aria-hidden="true">▶</span></button>
+       <div class="timeline"><input type="range" id="seek" step=".01" min="0" max="1" value="0" aria-label="Posición de reproducción" disabled><div class="times"><span id="elapsed">00:00</span><span id="total">--:--</span></div></div>
+       <button id="mute" class="quiet mute" aria-label="Silenciar" title="Silenciar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3Z"/><path id="mute-waves" d="M16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg></button>
+       <p id="audio-status" role="status" class="audio-status" hidden></p>
+    </footer>
+ </section>
+</main>
+<audio id="audio" preload="metadata"></audio>
+<noscript>Activa JavaScript para abrir tu regalo.</noscript>
 </body>
 </html>
